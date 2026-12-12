@@ -116,6 +116,9 @@ def main() -> None:
     if ROOT / "src" in location.parents:
         fail(f"heocr was imported from the source tree ({location}), not from the installed package")
     dist = metadata.distribution("heocr")
+    marker = next((entry for entry in dist.files or [] if entry.as_posix() == "heocr/py.typed"), None)
+    if marker is None or not dist.locate_file(marker).is_file():
+        fail("heocr/py.typed is missing from the installed package")
     requires = {re.split(r"[ ;<>=!~\[]", r, maxsplit=1)[0].lower() for r in dist.requires or [] if "extra ==" not in r}
     if requires != CORE:
         fail(f"declared dependencies {sorted(requires)} are not the core {sorted(CORE)}")
