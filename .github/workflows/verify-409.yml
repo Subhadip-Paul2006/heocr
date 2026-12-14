@@ -1,0 +1,17 @@
+name: Verify Tesseract runner
+on:
+  push:
+    branches: [verify/409-tesseract-runner]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install '.[test]'
+      - run: python -m unittest -v tests.test_tesseract_runner
+      - run: python -m unittest discover -s tests -t .
